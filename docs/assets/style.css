@@ -67,9 +67,15 @@ img { max-width: 100%; height: auto; }
 .brand { font-family: var(--sans); font-weight: 700; color: var(--teal); text-decoration: none; letter-spacing: 0.01em; font-size: 1.05rem; }
 .site-header nav a { font-family: var(--sans); font-size: 0.9rem; color: var(--ink-soft); text-decoration: none; margin-left: 1.2rem; }
 .site-header nav a:hover { color: var(--amber); }
-.site-header nav a.lang-switch + a.lang-switch { margin-left: 0.4rem; }
-.site-header nav a.lang-switch { border: 1px solid var(--rule); border-radius: 3px; padding: 0.05rem 0.45rem; }
-.site-header nav a.lang-switch:hover { border-color: var(--amber); }
+.site-header nav { display: flex; align-items: center; }
+/* language menu: "<current language> ▾" opens a list of the other editions (a <details>, so no script needed) */
+.lang-menu { position: relative; margin-left: 1.2rem; font-family: var(--sans); font-size: 0.9rem; }
+.lang-menu summary { list-style: none; cursor: pointer; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05rem 0.45rem; white-space: nowrap; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary::after { content: ""; display: inline-block; margin-left: 0.4em; border: 0.28em solid transparent; border-top-color: currentColor; vertical-align: -0.1em; }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--amber); border-color: var(--amber); }
+.lang-list { position: absolute; right: 0; top: calc(100% + 0.35rem); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); padding: 0.3rem 0; z-index: 20; min-width: 100%; }
+.site-header nav .lang-list a.lang-switch { display: block; margin: 0; padding: 0.3rem 0.9rem; white-space: nowrap; }
 .mt-note { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); background: var(--teal-pale); border-left: 3px solid var(--teal); padding: 0.5rem 0.8rem; margin: 1rem 0; }
 .site-footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); }
 .site-footer p { margin: 0.25rem 0; }
@@ -257,10 +263,15 @@ figure.stepfig figcaption { text-align: left; font-size: 0.93rem; line-height: 1
 .sr-snip mark { background: var(--amber-pale); color: var(--ink); padding: 0 1px; }
 
 /* header on narrow screens: brand above a scrollable nav */
-@media (max-width: 56rem) {
+@media (max-width: 62rem) {
   .site-header .wrap { height: auto; flex-wrap: wrap; row-gap: 0.2rem; padding-top: 0.55rem; padding-bottom: 0.45rem; }
   .site-header nav { width: 100%; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
   .site-header nav a { margin: 0 1.1rem 0 0; }
+  /* the nav scrolls sideways here, which would clip a dropdown: open the language list inline in the same row */
+  .lang-menu { margin-left: 0; display: inline-flex; align-items: center; }
+  .lang-menu summary { display: inline-block; }
+  .lang-list { position: static; display: inline; white-space: nowrap; border: 0; box-shadow: none; padding: 0; background: none; }
+  .site-header nav .lang-list a.lang-switch { display: inline; padding: 0 0 0 0.9rem; }
 }
 
 /* ---------- analytics consent ---------- */
